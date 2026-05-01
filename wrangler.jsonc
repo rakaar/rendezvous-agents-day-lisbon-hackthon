@@ -1,0 +1,36 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "rendezvous-agent",
+  "main": "src/server.ts",
+  "compatibility_date": "2026-05-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "dist",
+    "binding": "ASSETS"
+  },
+  "ai": {
+    "binding": "AI",
+    "remote": true
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "TravelBuddyAgent",
+        "class_name": "TravelBuddyAgent"
+      },
+      {
+        "name": "TripRoomAgent",
+        "class_name": "TripRoomAgent"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["TravelBuddyAgent", "TripRoomAgent"]
+    }
+  ],
+  "observability": {
+    "enabled": true
+  }
+}
